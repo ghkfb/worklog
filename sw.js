@@ -1,6 +1,6 @@
 // 업무일지 서비스 워커: 앱 화면을 저장해 두어 인터넷이 약해도 빠르게 열리게 합니다.
 // 앱 파일을 고친 뒤 다시 올릴 때는 아래 버전 숫자를 하나 올려 주세요.
-const VERSION = 'worklog-v8';
+const VERSION = 'worklog-v9';
 const SHELL = ['./', 'index.html', 'firebase-config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'logo.webp'];
 
 self.addEventListener('install', e => {
