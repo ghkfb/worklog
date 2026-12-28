@@ -330,7 +330,11 @@ details[open] summary{margin-bottom:6px}
 #det .acts,#rep .acts,#cfm .acts,#dlg .acts,#evd .acts{display:flex;gap:8px;flex-wrap:wrap}
 #det .acts button,#rep .acts button,#cfm .acts button,#dlg .acts button,#evd .acts button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:none;font-weight:600}
 #det .acts .ok,#rep .acts .ok,#cfm .acts .ok,#dlg .acts .ok,#evd .acts .ok{background:var(--rose);color:#2a1400;border-color:var(--rose);margin-inline-start:auto}
-@media(min-width:600px){#dlg,#evd{place-items:center}}
+@media(min-width:600px){#dlg{place-items:center}
+  /* PC: 상세 창은 위쪽에 고정해서, 내용이 늘어나도 창이 위아래로 움직이지 않게 */
+  #det,#evd{place-items:start center;padding-top:max(16px,5vh)}
+  #det .sheet.tall,#evd .sheet.tall{max-height:90vh}}
+.sheet.tall{scrollbar-gutter:stable;overflow-anchor:none}
 #evd .acts .evdel.arm{background:#fde2d6;border-color:#e2794a;color:#9a2b00}
 #evd .ckl{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-weight:700;font-size:15px}
 #evd .ckl input{width:22px;height:22px;accent-color:var(--rose)}
@@ -1078,7 +1082,7 @@ async function removeSample(){
 let dw=null;
 function drawSubs(){$('#dSubs').innerHTML=dw.subs.map((z,i)=>`<li class="it ${z.d?'done':''}" data-si="${i}"><button type="button" class="ck" data-sa="tog" aria-label="완료 표시"></button><span class="tx">${esc(z.t)}</span><button type="button" class="del" data-sa="del" aria-label="삭제">×</button></li>`).join('')||'<li class="empty">세부 항목이 없어요</li>'}
 function drawLinks(){const box=$('#dLinks');box.textContent='';(String($('#dMemo').value).match(/https:\/\/[^\s<>"']+/g)||[]).slice(0,10).forEach(u=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.textContent='🔗 '+u;box.append(a)})}
-const autoH=t=>{if(!t)return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
+const autoH=t=>{if(!t)return;const sh=t.closest('.sheet'),st=sh?sh.scrollTop:0,old=t.style.height;t.style.height='auto';const h=(t.scrollHeight+2)+'px';t.style.height=h;if(sh&&sh.scrollTop!==st)sh.scrollTop=st};
 function openDetail(li){
   const id=li.dataset.rid||li.dataset.id,it=items.get(id);if(!it)return;
   const isR=it.kind==='recur',isT=it.kind==='task',isG=it.kind==='goal',isF=it.kind==='focus';
